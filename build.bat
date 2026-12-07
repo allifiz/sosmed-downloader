@@ -20,4 +20,6 @@ if exist tools\ffmpeg.exe (
   )
 )
 :done
+copy /y LISENSI-PIHAK-KETIGA.txt dist\PengunduhVideo\ >nul
+copy /y BACA-SAYA.txt dist\PengunduhVideo\ >nul
 echo Selesai: dist\PengunduhVideo\PengunduhVideo.exe

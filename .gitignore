@@ -15,3 +15,6 @@ tools/ffmpeg.exe
 pengunduh-cli.txt
 *.log
 .claude/settings.local.json
+
+# Paket rilis
+release/

@@ -1,0 +1,21 @@
+Arus · Pengunduh Video untuk Windows
+====================================
+
+Cara memakai
+1. Ekstrak seluruh isi zip ke satu folder (jangan jalankan langsung dari dalam zip).
+2. Buka PengunduhVideo.exe.
+3. Pilih Facebook, Pinterest, atau TikTok, tempel link (atau kata kunci untuk TikTok),
+   pilih jumlah video, lalu tekan "Cari video" / "Unduh video".
+
+File tersimpan di folder Unduhan\<Platform>\<Nama sumber>\ secara bawaan.
+
+Catatan
+- Butuh Windows 10/11 64-bit dengan Microsoft Edge WebView2 Runtime (sudah ada di Windows 11).
+- Windows SmartScreen bisa menampilkan peringatan karena aplikasi belum ditandatangani digital.
+  Pilih "Info lainnya" -> "Tetap jalankan" bila Anda memercayai sumbernya.
+- "Tautkan akun" bersifat opsional. Mengunduh otomatis dengan akun yang login bisa melanggar
+  ketentuan platform; sebaiknya gunakan akun cadangan.
+- Hanya unduh konten yang Anda punya hak untuk menyimpannya.
+
+Kode sumber: https://github.com/allifiz/sosmed-downloader
+Lisensi komponen pihak ketiga: LISENSI-PIHAK-KETIGA.txt

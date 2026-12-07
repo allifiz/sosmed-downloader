@@ -1,0 +1,24 @@
+Arus · Pengunduh Video — komponen pihak ketiga yang dibundel
+=============================================================
+
+Paket rilis Windows (PengunduhVideo.exe) menyertakan komponen berikut.
+Setiap komponen tetap tunduk pada lisensinya masing-masing.
+
+FFmpeg 8.1.1 (ffmpeg.exe)
+  Build "full" dari https://www.gyan.dev/ffmpeg/builds/ (dikonfigurasi dengan --enable-gpl --enable-version3).
+  Lisensi: GNU General Public License versi 3 (GPLv3).
+  Kode sumber: https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz
+               https://github.com/FFmpeg/FFmpeg/tree/n8.1.1
+  ffmpeg.exe dijalankan sebagai program terpisah untuk menggabungkan video dan audio.
+
+yt-dlp 2026.12.06 — The Unlicense (domain publik). https://github.com/yt-dlp/yt-dlp
+curl_cffi 0.17.0 — MIT License. https://github.com/lexiforest/curl_cffi
+  (menyertakan curl-impersonate/libcurl — lisensi curl/MIT, BoringSSL — lisensi OpenSSL/ISC)
+pywebview — BSD 3-Clause License. https://github.com/r0x0r/pywebview
+pythonnet / clr_loader — MIT License. https://github.com/pythonnet/pythonnet
+requests — Apache License 2.0. https://github.com/psf/requests
+Python 3.13 — Python Software Foundation License. https://www.python.org/
+Inter (font antarmuka) — SIL Open Font License 1.1. https://github.com/rsms/inter
+Microsoft Edge WebView2 Runtime — bawaan Windows 10/11, tidak dibundel.
+
+Teks lengkap lisensi dapat dilihat pada tautan masing-masing proyek.
