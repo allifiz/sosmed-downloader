@@ -1,6 +1,7 @@
 Arus · Pengunduh Video — komponen pihak ketiga yang dibundel
 =============================================================
 
+Kode Arus sendiri berlisensi MIT (LICENSE.txt).
 Paket rilis Windows (PengunduhVideo.exe) menyertakan komponen berikut.
 Setiap komponen tetap tunduk pada lisensinya masing-masing.
 

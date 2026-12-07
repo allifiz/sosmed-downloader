@@ -54,3 +54,6 @@ Log aplikasi: `%LOCALAPPDATA%\PengunduhVideo\app.log`.
 - Pencarian kata kunci TikTok dijalankan di jendela browser WebView2 yang disembunyikan di luar layar, karena yt-dlp tidak mendukung pencarian TikTok. Tanpa akun tertaut, TikTok sering meminta captcha. Bila itu terjadi, jendela muncul dan captcha harus diselesaikan sendiri. Urutan hasil bisa sedikit berubah antarpencarian.
 - Halaman video TikTok sesekali menolak akses (HTTP 403). Aplikasi mencoba lagi otomatis; bila masih gagal, gunakan **Ulangi yang gagal** beberapa saat kemudian.
 - Sumber yang dikelola sendiri dan akun TikTok privat belum diuji. Lihat `HASIL-UJI-KELAYAKAN.md`.
+
+## Lisensi
+Kode aplikasi ini dirilis dengan lisensi MIT (lihat `LICENSE`). Paket rilis Windows menyertakan komponen pihak ketiga dengan lisensinya masing-masing, termasuk FFmpeg (GPLv3); lihat `LISENSI-PIHAK-KETIGA.txt`.
