@@ -1,11 +1,63 @@
 # Arus · Pengunduh Video (Windows)
 
-Aplikasi desktop untuk menyimpan video terbaru dari **fanspage Facebook**, **profil/board Pinterest**, dan **profil TikTok publik**. Spesifikasi: `RANCANGAN-DOWNLOADER.md`. Hasil uji: `HASIL-UJI-KELAYAKAN.md`.
+Aplikasi desktop untuk menyimpan video terbaru dari **fanspage Facebook**, **profil/board Pinterest**, dan **TikTok** (profil publik atau kata kunci). Spesifikasi: `RANCANGAN-DOWNLOADER.md`. Hasil uji: `HASIL-UJI-KELAYAKAN.md`.
 
-## Menjalankan
-- **Versi build:** buka `dist\PengunduhVideo\PengunduhVideo.exe` (salin seluruh folder `dist\PengunduhVideo` bila dipindah).
-- **Dari kode sumber:** klik dua kali `run.bat`. Saat pertama kali dijalankan, file ini membuat `.venv` dan memasang dependensi.
-- **Membuat ulang exe:** jalankan `build.bat`. ffmpeg dari `tools\ffmpeg.exe` atau dari PATH ikut disalin.
+## Instalasi
+
+### Cara cepat (tanpa memasang Python)
+1. Buka halaman [Releases](https://github.com/allifiz/sosmed-downloader/releases), unduh `Arus-PengunduhVideo-<versi>-windows-x64.zip`.
+2. Klik kanan zip → **Extract All**. Jangan jalankan langsung dari dalam zip.
+3. Buka `PengunduhVideo\PengunduhVideo.exe`. Bila muncul peringatan Windows SmartScreen, pilih **Info lainnya → Tetap jalankan** (exe belum ditandatangani digital).
+
+### Dari kode sumber
+**Kebutuhan:**
+- Windows 10/11 64-bit dengan Microsoft Edge WebView2 Runtime. Sudah ada di Windows 11; untuk Windows 10 unduh dari https://developer.microsoft.com/microsoft-edge/webview2/ bila aplikasi tidak mau terbuka.
+- [Python 3.13 64-bit](https://www.python.org/downloads/). Saat instalasi, centang **Add python.exe to PATH** dan biarkan **py launcher** tercentang.
+- [Git](https://git-scm.com/download/win), atau unduh kode lewat tombol **Code → Download ZIP** di GitHub.
+- ffmpeg (disarankan): dibutuhkan untuk video yang gambar dan suaranya terpisah (sebagian Facebook dan Pinterest).
+
+**Langkah:**
+1. Ambil kode sumber. Buka Command Prompt atau PowerShell, lalu:
+   ```
+   git clone https://github.com/allifiz/sosmed-downloader.git
+   cd sosmed-downloader
+   ```
+2. Pasang ffmpeg. Unduh `ffmpeg-release-essentials.zip` dari https://www.gyan.dev/ffmpeg/builds/, ekstrak, lalu salin `bin\ffmpeg.exe` ke folder `tools\` di dalam proyek (buat foldernya bila belum ada) sehingga menjadi `tools\ffmpeg.exe`. Cara lain: `winget install Gyan.FFmpeg` lalu buka ulang terminal.
+3. Jalankan aplikasi:
+   ```
+   run.bat
+   ```
+   (atau klik dua kali `run.bat` di Explorer). Saat pertama kali, `run.bat` membuat lingkungan Python `.venv` dan memasang dependensi dari `requirements.txt`; butuh internet dan beberapa menit. Setelah itu jendela **Arus** terbuka. Pembukaan berikutnya langsung tanpa memasang ulang.
+
+**Cara manual** (bila ingin menjalankan langkahnya sendiri):
+```
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m app
+```
+
+**Memeriksa instalasi:**
+```
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m app.cli pinterest https://www.pinterest.com/fudohub/videos/ --limit 1 --download --folder %TEMP%\uji-arus
+```
+Semua tes harus lolos, dan perintah kedua mengunduh satu video ke `%TEMP%\uji-arus`.
+
+### Membuat exe sendiri
+```
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+build.bat
+```
+Hasilnya di `dist\PengunduhVideo\`. ffmpeg dari `tools\ffmpeg.exe` (atau dari PATH) ikut disalin. Bila folder dipindah, salin seluruh folder `dist\PengunduhVideo`, bukan exe-nya saja.
+
+### Masalah yang sering muncul
+| Gejala | Penyelesaian |
+|---|---|
+| `'py' is not recognized` / "Python tidak ditemukan" | Pasang Python 3.13 dari python.org dengan py launcher, lalu buka ulang terminal. |
+| `run.bat` berhenti saat memasang dependensi | Periksa koneksi internet, lalu jalankan `run.bat` lagi. Bila tetap gagal, hapus folder `.venv` dan ulangi. |
+| Jendela tidak muncul / kosong | Pasang atau perbarui Microsoft Edge WebView2 Runtime. Detail error ada di `%LOCALAPPDATA%\PengunduhVideo\app.log`. |
+| Video gagal dengan pesan ffmpeg | Pastikan `tools\ffmpeg.exe` ada, atau `ffmpeg -version` berjalan di terminal. |
+| Pencarian TikTok kata kunci meminta captcha | Tautkan akun TikTok di form TikTok, atau selesaikan captcha di jendela yang muncul. |
 
 ## Pemakaian
 1. Di Beranda, pilih **Fanspage Facebook**, **Pinterest**, atau **TikTok**.
