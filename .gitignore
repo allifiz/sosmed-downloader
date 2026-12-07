@@ -1,0 +1,17 @@
+# Lingkungan & hasil build
+.venv/
+build/
+dist/
+*.spec
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Biner pihak ketiga (dibundel saat build, terlalu besar untuk git)
+tools/ffmpeg.exe
+*.exe
+
+# File lokal/pengujian
+pengunduh-cli.txt
+*.log
+.claude/settings.local.json
